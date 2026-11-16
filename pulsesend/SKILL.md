@@ -57,7 +57,7 @@ For apps that only speak SMTP: host `smtp.pulse-send.jiordiviera.me`, port 587 (
 
 ## MCP server
 
-PulseSend also runs a remote MCP server at `https://pulse-send.jiordiviera.me/mcp`, authenticated with OAuth (no API key to paste). The user picks a team, "Test only" or "Live and test", and the permissions. Tools: `send_email` (test by default, `mode: "live"` only if granted), `cancel_email`, `list_emails`, `get_email`, `list_domains`, `get_domain`, `add_domain`, `verify_domain`, `list_templates`, `get_template`, `render_template`, `create_template`, `update_template`, `publish_template`, `list_webhooks`, `create_webhook`. They call the public API, so errors and limits are the same. Connections are listed and revoked in Settings › Connected apps. Guide: https://docs.pulse-send.jiordiviera.me/guides/mcp
+PulseSend also runs a remote MCP server at `https://pulse-send.jiordiviera.me/mcp`, authenticated with OAuth (no API key to paste). The user picks a team, "Test only" or "Live and test", and the permissions. Tools: `send_email` (test by default, `mode: "live"` only if granted), `cancel_email`, `list_emails`, `get_email`, `list_domains`, `get_domain`, `add_domain`, `verify_domain`, `list_templates`, `get_template`, `render_template`, `create_template`, `update_template`, `publish_template`, `list_webhooks`, `create_webhook`. They call the public API, so errors and limits are the same. Connections are listed and revoked in Settings › Connected apps. Guide: https://docs.pulse-send.jiordiviera.me/mcp-server
 
 ## Open and click tracking
 
