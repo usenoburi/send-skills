@@ -22,7 +22,7 @@ Check with `pulsesend --version`.
 
 Key resolution order: `--api-key` flag, then `PULSESEND_API_KEY`, then the key saved by `pulsesend login` (`~/.config/pulsesend/config.json`, mode 0600).
 
-- **As an agent, never run `pulsesend login`**: it prompts for a hidden key on the terminal. Use `PULSESEND_API_KEY` from the environment instead, and never print the key.
+- **As an agent, never run `pulsesend login`**: it opens a browser and waits for a human to approve a code (or, with `--paste`, prompts for a hidden key). Use `PULSESEND_API_KEY` from the environment instead, and never print the key. A human runs `pulsesend login` once; the key it creates is named `CLI · <hostname>` and can be revoked in the dashboard under API keys.
 - `pulsesend whoami` checks the key and shows test or live mode. Run it first.
 - Prefer a `ps_test_` key unless the user explicitly wants a real delivery: test emails are recorded, never delivered, free.
 
