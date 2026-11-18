@@ -6,7 +6,7 @@ All read the key from `PULSESEND_API_KEY` and send an `Idempotency-Key`.
 
 ```js
 export async function sendEmail({ to, subject, html, text, idempotencyKey }) {
-    const res = await fetch('https://pulse-send.jiordiviera.me/api/v1/emails', {
+    const res = await fetch('https://send.noburi.space/api/v1/emails', {
         method: 'POST',
         headers: {
             Authorization: `Bearer ${process.env.PULSESEND_API_KEY}`,
@@ -53,7 +53,7 @@ $email = Http::withToken(config('services.pulsesend.key'))
     ->retry(3, 1000, fn ($e) => $e instanceof ConnectionException
         || ($e instanceof RequestException && in_array($e->response->status(), [429, 500, 502, 503], true)
             && $e->response->json('error.code') !== 'daily_limit_reached'))
-    ->post('https://pulse-send.jiordiviera.me/api/v1/emails', [
+    ->post('https://send.noburi.space/api/v1/emails', [
         'from' => 'Acme <billing@acme.com>',
         'to' => $order->customer_email,
         'subject' => "Receipt for order #{$order->number}",
@@ -72,7 +72,7 @@ import os, requests
 
 def send_email(to, subject, html, idempotency_key):
     r = requests.post(
-        "https://pulse-send.jiordiviera.me/api/v1/emails",
+        "https://send.noburi.space/api/v1/emails",
         headers={
             "Authorization": f"Bearer {os.environ['PULSESEND_API_KEY']}",
             "Idempotency-Key": idempotency_key,
@@ -89,7 +89,7 @@ def send_email(to, subject, html, idempotency_key):
 ## PHP (no framework)
 
 ```php
-$ch = curl_init('https://pulse-send.jiordiviera.me/api/v1/emails');
+$ch = curl_init('https://send.noburi.space/api/v1/emails');
 curl_setopt_array($ch, [
     CURLOPT_POST => true,
     CURLOPT_RETURNTRANSFER => true,
@@ -119,7 +119,7 @@ payload, _ := json.Marshal(map[string]any{
     "subject": "Your code",
     "text":    "Your code is 482913",
 })
-req, _ := http.NewRequest("POST", "https://pulse-send.jiordiviera.me/api/v1/emails", bytes.NewReader(payload))
+req, _ := http.NewRequest("POST", "https://send.noburi.space/api/v1/emails", bytes.NewReader(payload))
 req.Header.Set("Authorization", "Bearer "+os.Getenv("PULSESEND_API_KEY"))
 req.Header.Set("Content-Type", "application/json")
 req.Header.Set("Idempotency-Key", "otp-"+userID)

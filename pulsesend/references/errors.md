@@ -9,7 +9,7 @@ Shape:
         "code": "invalid_parameter",
         "message": "The to field must be a valid email address.",
         "param": "to",
-        "doc_url": "https://docs.pulse-send.jiordiviera.me/errors#invalid_parameter"
+        "doc_url": "https://docs.send.noburi.space/errors#invalid_parameter"
     }
 }
 ```

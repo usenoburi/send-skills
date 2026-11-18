@@ -23,4 +23,4 @@ Rules:
 - `GET /v1/emails/{id}/attachments` returns a `download_url` valid for 5 minutes.
 
 Never retry an attachment error without changing the request: it fails the same way every time.
-Full guide: https://docs.pulse-send.jiordiviera.me/sending/attachments
+Full guide: https://docs.send.noburi.space/sending/attachments

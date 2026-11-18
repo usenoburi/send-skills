@@ -5,12 +5,12 @@ description: Use the pulsesend command-line tool to send test or live emails, ch
 
 # pulsesend CLI
 
-A single static binary that talks to the PulseSend API. Docs: https://docs.pulse-send.jiordiviera.me/cli
+A single static binary that talks to the PulseSend API. Docs: https://docs.send.noburi.space/cli
 
 ## Install
 
 ```bash
-curl -fsSL https://pulse-send.jiordiviera.me/install.sh | sh     # macOS, Linux → ~/.local/bin
+curl -fsSL https://send.noburi.space/install.sh | sh     # macOS, Linux → ~/.local/bin
 brew install useburoo/tap/pulsesend                          # Homebrew
 ```
 
@@ -84,4 +84,4 @@ Errors always go to stderr (even with `--json`, stdout stays empty) and show the
 2. `bounced` or `complained`: the address is now suppressed; future sends to it are dropped (`all_recipients_suppressed` if it was the only one).
 3. Stuck in `queued` with a live key: check the dashboard's status banner (team paused?) before retrying.
 
-Not available in the CLI yet: API keys. They are managed in the dashboard (https://pulse-send.jiordiviera.me).
+Not available in the CLI yet: API keys. They are managed in the dashboard (https://send.noburi.space).

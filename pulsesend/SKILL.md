@@ -1,11 +1,11 @@
 ---
 name: pulsesend
-description: Integrate the PulseSend transactional email API (OTP codes, receipts, notifications) into an application. Use when code sends email through PulseSend, calls pulse-send.jiordiviera.me/api/v1, handles PulseSend webhooks or their X-PulseSend-Signature header, or deals with ps_test_/ps_live_ keys and PulseSend error codes.
+description: Integrate the PulseSend transactional email API (OTP codes, receipts, notifications) into an application. Use when code sends email through PulseSend, calls send.noburi.space/api/v1, handles PulseSend webhooks or their X-PulseSend-Signature header, or deals with ps_test_/ps_live_ keys and PulseSend error codes.
 ---
 
 # PulseSend API
 
-PulseSend sends transactional email over a small REST API. Base URL: `https://pulse-send.jiordiviera.me/api/v1`. Docs: https://docs.pulse-send.jiordiviera.me.
+PulseSend sends transactional email over a small REST API. Base URL: `https://send.noburi.space/api/v1`. Docs: https://docs.send.noburi.space.
 
 ## Rules that matter most
 
@@ -18,7 +18,7 @@ PulseSend sends transactional email over a small REST API. Base URL: `https://pu
 ## Send an email
 
 ```bash
-curl https://pulse-send.jiordiviera.me/api/v1/emails \
+curl https://send.noburi.space/api/v1/emails \
   -H "Authorization: Bearer $PULSESEND_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: signup-otp-8f3a2c" \
@@ -53,17 +53,17 @@ Framework snippets (Node, Laravel, Python, PHP, Go): `references/examples.md`.
 
 ## SMTP relay
 
-For apps that only speak SMTP: host `smtp.pulse-send.jiordiviera.me`, port 587 (STARTTLS) or 465 (TLS), username `pulsesend`, password = the API key. Same rules as the API (verified `From` domain, credits, limits). Envelope recipients not in To/Cc become bcc; `X-PulseSend-Tag` headers become tags; `Message-ID` is the idempotency key. Errors come back as SMTP codes (535 bad key, 550 refused, 451 retry) with the PulseSend code in the text. Prefer the HTTP API when you write new code.
+For apps that only speak SMTP: host `smtp.send.noburi.space`, port 587 (STARTTLS) or 465 (TLS), username `pulsesend`, password = the API key. Same rules as the API (verified `From` domain, credits, limits). Envelope recipients not in To/Cc become bcc; `X-PulseSend-Tag` headers become tags; `Message-ID` is the idempotency key. Errors come back as SMTP codes (535 bad key, 550 refused, 451 retry) with the PulseSend code in the text. Prefer the HTTP API when you write new code.
 
 ## MCP server
 
-PulseSend also runs a remote MCP server at `https://pulse-send.jiordiviera.me/mcp`, authenticated with OAuth (no API key to paste). The user picks a team, "Test only" or "Live and test", and the permissions. Tools: `send_email` (test by default, `mode: "live"` only if granted), `cancel_email`, `list_emails`, `get_email`, `list_domains`, `get_domain`, `add_domain`, `verify_domain`, `list_templates`, `get_template`, `render_template`, `create_template`, `update_template`, `publish_template`, `list_webhooks`, `create_webhook`. They call the public API, so errors and limits are the same. Connections are listed and revoked in Settings › Connected apps. Guide: https://docs.pulse-send.jiordiviera.me/mcp-server
+PulseSend also runs a remote MCP server at `https://send.noburi.space/mcp`, authenticated with OAuth (no API key to paste). The user picks a team, "Test only" or "Live and test", and the permissions. Tools: `send_email` (test by default, `mode: "live"` only if granted), `cancel_email`, `list_emails`, `get_email`, `list_domains`, `get_domain`, `add_domain`, `verify_domain`, `list_templates`, `get_template`, `render_template`, `create_template`, `update_template`, `publish_template`, `list_webhooks`, `create_webhook`. They call the public API, so errors and limits are the same. Connections are listed and revoked in Settings › Connected apps. Guide: https://docs.send.noburi.space/mcp-server
 
 ## Open and click tracking
 
 Off by default, and best left off for OTPs and receipts (deliverability). Per domain: `PATCH /domains/{id or name}` `{ "track_opens": true, "track_clicks": true }` (`domains:write`). Per email, overriding the domain: `track_opens` / `track_clicks` on `POST /emails` (and in batches). PulseSend adds a pixel and routes `http(s)` links through `/t/c/…` at send time; the stored HTML is unchanged, `data-pulsesend-ignore` on an `<a>` skips it. `GET /emails/{id}` returns `tracking` (`opens`, `clicks`, `opened_at`, `clicked_at`, `open_count`, `click_count`). Webhooks `email.opened` (first open) and `email.clicked` (first click per link, with `url`). Opens are estimates (Apple Mail prefetch); scanners and bots are not counted.
 
-Custom tracking domain: `PATCH /domains/{id or name}` `{ "tracking_domain": "links.acme.com" }` (a subdomain of the domain's zone, not the domain itself or `send.`; `null` removes it). Publish the CNAME in `tracking.domain_record` (`links` → `track.pulse-send.jiordiviera.me`, DNS only at Cloudflare). `tracking.domain_status`: `pending` (CNAME not found) → `securing` (HTTPS certificate on its way) → `active`. Only emails sent once it is `active` use it; earlier emails keep their links. `POST /domains/{id}/verify` checks it now. Error `tracking_domain_taken` if another domain uses it.
+Custom tracking domain: `PATCH /domains/{id or name}` `{ "tracking_domain": "links.acme.com" }` (a subdomain of the domain's zone, not the domain itself or `send.`; `null` removes it). Publish the CNAME in `tracking.domain_record` (`links` → `track.send.noburi.space`, DNS only at Cloudflare). `tracking.domain_status`: `pending` (CNAME not found) → `securing` (HTTPS certificate on its way) → `active`. Only emails sent once it is `active` use it; earlier emails keep their links. `POST /domains/{id}/verify` checks it now. Error `tracking_domain_taken` if another domain uses it.
 
 ## Read emails
 

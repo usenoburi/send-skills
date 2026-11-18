@@ -1,6 +1,6 @@
 # PulseSend skills for AI agents
 
-Agent skills that teach coding assistants (Claude Code, and any tool that reads `SKILL.md` folders) how to integrate [PulseSend](https://pulse-send.jiordiviera.me) correctly.
+Agent skills that teach coding assistants (Claude Code, and any tool that reads `SKILL.md` folders) how to integrate [PulseSend](https://send.noburi.space) correctly.
 
 | Skill           | Covers                                                                                           |
 | --------------- | ------------------------------------------------------------------------------------------------ |
@@ -34,7 +34,7 @@ pulsesend-cli/
   SKILL.md
 ```
 
-Documentation: https://docs.pulse-send.jiordiviera.me
+Documentation: https://docs.send.noburi.space
 
 This repository mirrors the `skills/` folder of the PulseSend monorepo.
 
