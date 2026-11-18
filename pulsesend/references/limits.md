@@ -1,4 +1,4 @@
-# PulseSend limits
+# Noburi Send limits
 
 | Limit                    | Value                                    |
 | ------------------------ | ---------------------------------------- |

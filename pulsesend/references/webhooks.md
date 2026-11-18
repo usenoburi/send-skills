@@ -1,4 +1,4 @@
-# PulseSend webhooks
+# Noburi Send webhooks
 
 Create endpoints in the dashboard (Webhooks). The URL must be HTTPS on a public address. Each endpoint has its own signing secret, shown on its page.
 
@@ -57,7 +57,7 @@ app.post(
             return res.sendStatus(400);
 
         const expected = crypto
-            .createHmac('sha256', process.env.PULSESEND_WEBHOOK_SECRET)
+            .createHmac('sha256', process.env.NOBURI_SEND_WEBHOOK_SECRET)
             .update(`${t}.${req.body}`)
             .digest('hex');
         const given = Buffer.from(parts.v1 ?? '', 'utf8');
@@ -109,7 +109,7 @@ def pulsesend_webhook():
     if not t or abs(time.time() - t) > 300:
         abort(400)
     body = request.get_data()  # raw bytes
-    expected = hmac.new(os.environ["PULSESEND_WEBHOOK_SECRET"].encode(), f"{t}.".encode() + body, hashlib.sha256).hexdigest()
+    expected = hmac.new(os.environ["NOBURI_SEND_WEBHOOK_SECRET"].encode(), f"{t}.".encode() + body, hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected, parts.get("v1", "")):
         abort(400)
     event = request.get_json()

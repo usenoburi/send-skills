@@ -1,11 +1,11 @@
 ---
 name: pulsesend-cli
-description: Use the pulsesend command-line tool to send test or live emails, check an API key, and inspect sent emails and their delivery status. Use when asked to send an email from the terminal or a CI job with PulseSend, verify a PulseSend integration end to end, debug why an email bounced, or script PulseSend with --json.
+description: Use the pulsesend command-line tool to send test or live emails, check an API key, and inspect sent emails and their delivery status. Use when asked to send an email from the terminal or a CI job with Noburi Send, verify a Noburi Send integration end to end, debug why an email bounced, or script Noburi Send with --json.
 ---
 
 # pulsesend CLI
 
-A single static binary that talks to the PulseSend API. Docs: https://docs.send.noburi.space/cli
+A single static binary that talks to the Noburi Send API. Docs: https://docs.send.noburi.space/cli
 
 ## Install
 
@@ -54,7 +54,7 @@ pulsesend webhooks update wh_… [--url …] [--event …] [--enable|--disable] 
 - Add `--json` to any command: on success stdout is exactly the API response and stderr stays silent. Parse it with `jq`.
 - Exit code is `0` on success, `1` on any error (API error, network, `--wait` not delivered).
 - In a pipe or CI the CLI prints plain lines; `NO_COLOR=1` removes colors.
-- `PULSESEND_BASE_URL` points the CLI at another API (for example a local PulseSend).
+- `PULSESEND_BASE_URL` points the CLI at another API (for example a local Noburi Send).
 
 ```bash
 id=$(pulsesend send --json --from hello@acme.com --to qa@acme.com \

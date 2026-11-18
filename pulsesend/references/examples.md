@@ -1,6 +1,6 @@
-# PulseSend send examples
+# Noburi Send send examples
 
-All read the key from `PULSESEND_API_KEY` and send an `Idempotency-Key`.
+All read the key from `NOBURI_SEND_API_KEY` and send an `Idempotency-Key`.
 
 ## Node.js (fetch)
 
@@ -9,7 +9,7 @@ export async function sendEmail({ to, subject, html, text, idempotencyKey }) {
     const res = await fetch('https://send.noburi.space/api/v1/emails', {
         method: 'POST',
         headers: {
-            Authorization: `Bearer ${process.env.PULSESEND_API_KEY}`,
+            Authorization: `Bearer ${process.env.NOBURI_SEND_API_KEY}`,
             'Content-Type': 'application/json',
             'Idempotency-Key': idempotencyKey,
         },
@@ -23,7 +23,9 @@ export async function sendEmail({ to, subject, html, text, idempotencyKey }) {
     });
     const body = await res.json();
     if (!res.ok) {
-        const err = new Error(body.error?.message ?? `PulseSend ${res.status}`);
+        const err = new Error(
+            body.error?.message ?? `Noburi Send ${res.status}`,
+        );
         err.code = body.error?.code;
         err.status = res.status;
         throw err;
@@ -38,8 +40,8 @@ export async function sendEmail({ to, subject, html, text, idempotencyKey }) {
 
 ```php
 'pulsesend' => [
-    'key' => env('PULSESEND_API_KEY'),
-    'webhook_secret' => env('PULSESEND_WEBHOOK_SECRET'),
+    'key' => env('NOBURI_SEND_API_KEY'),
+    'webhook_secret' => env('NOBURI_SEND_WEBHOOK_SECRET'),
 ],
 ```
 
@@ -48,7 +50,7 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 
-$email = Http::withToken(config('services.pulsesend.key'))
+$email = Http::withToken(config('services.noburi-send.key'))
     ->withHeaders(['Idempotency-Key' => "order-{$order->id}-receipt"])
     ->retry(3, 1000, fn ($e) => $e instanceof ConnectionException
         || ($e instanceof RequestException && in_array($e->response->status(), [429, 500, 502, 503], true)
@@ -74,7 +76,7 @@ def send_email(to, subject, html, idempotency_key):
     r = requests.post(
         "https://send.noburi.space/api/v1/emails",
         headers={
-            "Authorization": f"Bearer {os.environ['PULSESEND_API_KEY']}",
+            "Authorization": f"Bearer {os.environ['NOBURI_SEND_API_KEY']}",
             "Idempotency-Key": idempotency_key,
         },
         json={"from": "Acme <hello@acme.com>", "to": to, "subject": subject, "html": html},
@@ -95,7 +97,7 @@ curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_TIMEOUT => 10,
     CURLOPT_HTTPHEADER => [
-        'Authorization: Bearer '.getenv('PULSESEND_API_KEY'),
+        'Authorization: Bearer '.getenv('NOBURI_SEND_API_KEY'),
         'Content-Type: application/json',
         'Idempotency-Key: signup-'.$userId,
     ],
@@ -120,7 +122,7 @@ payload, _ := json.Marshal(map[string]any{
     "text":    "Your code is 482913",
 })
 req, _ := http.NewRequest("POST", "https://send.noburi.space/api/v1/emails", bytes.NewReader(payload))
-req.Header.Set("Authorization", "Bearer "+os.Getenv("PULSESEND_API_KEY"))
+req.Header.Set("Authorization", "Bearer "+os.Getenv("NOBURI_SEND_API_KEY"))
 req.Header.Set("Content-Type", "application/json")
 req.Header.Set("Idempotency-Key", "otp-"+userID)
 res, err := (&http.Client{Timeout: 10 * time.Second}).Do(req)
