@@ -11,10 +11,10 @@ A single static binary that talks to the PulseSend API. Docs: https://docs.send.
 
 ```bash
 curl -fsSL https://send.noburi.space/install.sh | sh     # macOS, Linux → ~/.local/bin
-brew install useburoo/tap/pulsesend                          # Homebrew
+brew install usenoburi/tap/pulsesend                          # Homebrew
 ```
 
-Windows: `pulsesend-<version>-x86_64-pc-windows-msvc.zip` from https://github.com/useburoo/pulsesend-cli/releases/latest.
+Windows: `pulsesend-<version>-x86_64-pc-windows-msvc.zip` from https://github.com/usenoburi/pulsesend-cli/releases/latest.
 
 Check with `pulsesend --version`.
 
