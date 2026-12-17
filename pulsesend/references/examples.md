@@ -67,26 +67,25 @@ $email = Http::withToken(config('services.noburi-send.key'))
 
 Send from a queued job, not inside the HTTP request.
 
-## Python (requests)
+## Python (`noburi-send`)
+
+`pip install noburi-send`. Sync and async clients, typed errors, idempotency key generated on `send`.
 
 ```python
-import os, requests
+from noburi_send import NoburiSend, ValidationError
 
-def send_email(to, subject, html, idempotency_key):
-    r = requests.post(
-        "https://send.noburi.space/api/v1/emails",
-        headers={
-            "Authorization": f"Bearer {os.environ['NOBURI_SEND_API_KEY']}",
-            "Idempotency-Key": idempotency_key,
-        },
-        json={"from": "Acme <hello@acme.com>", "to": to, "subject": subject, "html": html},
-        timeout=10,
+noburi = NoburiSend()  # reads NOBURI_SEND_API_KEY
+
+try:
+    email = noburi.emails.send(
+        {"from": "Acme <hello@acme.com>", "to": "jane@example.com", "subject": "Your code", "html": "<p>482913</p>"},
+        idempotency_key="otp-42",
     )
-    if r.status_code >= 400:
-        err = r.json().get("error", {})
-        raise RuntimeError(f"{err.get('code')}: {err.get('message')}")
-    return r.json()
+except ValidationError as e:
+    print(e.param, e.message)
 ```
+
+Async: `AsyncNoburiSend` with `await`. Webhooks: `noburi_send.webhooks.construct_event(body, header, secret)`. Without the SDK, any HTTP client works (`requests.post` to `/api/v1/emails` with the Bearer key and an `Idempotency-Key` header).
 
 ## PHP (no framework)
 
@@ -112,21 +111,26 @@ $body = json_decode(curl_exec($ch), true);
 $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
 ```
 
-## Go
+## Go (`send-go`)
+
+`go get github.com/usenoburi/send-go`. No dependency, `context.Context` on every call, idempotency key generated on `Send`.
 
 ```go
-payload, _ := json.Marshal(map[string]any{
+import noburisend "github.com/usenoburi/send-go"
+
+client, err := noburisend.New("") // reads NOBURI_SEND_API_KEY
+email, err := client.Emails.Send(ctx, noburisend.Params{
     "from":    "Acme <hello@acme.com>",
     "to":      "jane@example.com",
     "subject": "Your code",
     "text":    "Your code is 482913",
-})
-req, _ := http.NewRequest("POST", "https://send.noburi.space/api/v1/emails", bytes.NewReader(payload))
-req.Header.Set("Authorization", "Bearer "+os.Getenv("NOBURI_SEND_API_KEY"))
-req.Header.Set("Content-Type", "application/json")
-req.Header.Set("Idempotency-Key", "otp-"+userID)
-res, err := (&http.Client{Timeout: 10 * time.Second}).Do(req)
+}, noburisend.WithIdempotencyKey("otp-"+userID))
+if errors.Is(err, noburisend.ErrValidation) {
+    // err is an *noburisend.APIError with Param, Code and RequestID
+}
 ```
+
+Webhooks: `noburisend.ConstructEvent(body, r.Header.Get(noburisend.SignatureHeader), secret)`.
 
 ## Shell / CI
 

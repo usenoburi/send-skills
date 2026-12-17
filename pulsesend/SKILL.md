@@ -37,7 +37,7 @@ The response is the email object: `id` (`em_…`), `status` (`queued`), `test_mo
 
 Attachments (base64, `file_id` from the Files API, inline images with `cid:`): `references/attachments.md`.
 
-Framework snippets (Node, Laravel, Python, PHP, Go): `references/examples.md`.
+Snippets for Node, Laravel, Python (`noburi-send`), PHP and Go (`send-go`): `references/examples.md`.
 
 ## Schedule and batch
 
