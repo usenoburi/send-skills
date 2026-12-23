@@ -1,5 +1,5 @@
 ---
-name: pulsesend-cli
+name: noburi-send-cli
 description: Use the pulsesend command-line tool to send test or live emails, check an API key, and inspect sent emails and their delivery status. Use when asked to send an email from the terminal or a CI job with Noburi Send, verify a Noburi Send integration end to end, debug why an email bounced, or script Noburi Send with --json.
 ---
 

@@ -134,4 +134,4 @@ Webhooks: `noburisend.ConstructEvent(body, r.Header.Get(noburisend.SignatureHead
 
 ## Shell / CI
 
-Prefer the CLI (`pulsesend send … --json`) in scripts; see the `pulsesend-cli` skill.
+Prefer the CLI (`pulsesend send … --json`) in scripts; see the `noburi-send-cli` skill.

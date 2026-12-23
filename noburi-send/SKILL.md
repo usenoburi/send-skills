@@ -1,5 +1,5 @@
 ---
-name: pulsesend
+name: noburi-send
 description: Integrate the Noburi Send transactional email API (OTP codes, receipts, notifications) into an application. Use when code sends email through Noburi Send, calls send.noburi.space/api/v1, handles Noburi Send webhooks or their X-PulseSend-Signature header, or deals with ps_test_/ps_live_ keys and Noburi Send error codes.
 ---
 
@@ -110,5 +110,5 @@ Noburi Send POSTs `email.sent`, `email.delivered`, `email.delivery_delayed`, `em
 
 1. Create a `ps_test_` key in the dashboard (API keys).
 2. Send with any `from` address; expect `202` and `test_mode: true`.
-3. Use the CLI to inspect: `pulsesend emails list` (see the `pulsesend-cli` skill).
+3. Use the CLI to inspect: `pulsesend emails list` (see the `noburi-send-cli` skill).
 4. In unit tests, mock the HTTP call; don't hit the API.
