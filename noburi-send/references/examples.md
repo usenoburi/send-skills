@@ -39,7 +39,7 @@ export async function sendEmail({ to, subject, html, text, idempotencyKey }) {
 `config/services.php`:
 
 ```php
-'pulsesend' => [
+'noburi-send' => [
     'key' => env('NOBURI_SEND_API_KEY'),
     'webhook_secret' => env('NOBURI_SEND_WEBHOOK_SECRET'),
 ],

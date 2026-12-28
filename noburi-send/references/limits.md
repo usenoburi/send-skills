@@ -7,6 +7,7 @@
 | Tags per email           | 10, each up to 256 characters            |
 | Custom headers per email | 20                                       |
 | Subject                  | 998 characters                           |
+| Emails per batch         | 100                                      |
 | Message size             | 10 MB (subject, body, headers)           |
 | Active API keys          | 20 per team                              |
 | Sending domains          | 10 per team (1 on the free plan)         |
@@ -28,4 +29,4 @@ Bounces must stay under 4 % and complaints under 0.08 % (live emails, last 30 da
 
 ## Batching
 
-There is no batch endpoint. For many emails, send one request per email (or per group of up to 50 recipients who should see each other), stay under 10 requests/second per key, and give each an idempotency key.
+For many emails, use `POST /emails/batch`: a JSON array of up to 100 emails, all or nothing, without attachments. One idempotency key covers the whole batch. Emails with attachments go one request each: stay under 10 requests/second per key and give each its own idempotency key.

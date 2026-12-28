@@ -86,7 +86,7 @@ Route::post('/webhooks/pulsesend', function (Request $request) {
     $t = (int) ($parts['t'] ?? 0);
     abort_if(! $t || abs(time() - $t) > 300, 400);
 
-    $expected = hash_hmac('sha256', $t.'.'.$request->getContent(), config('services.pulsesend.webhook_secret'));
+    $expected = hash_hmac('sha256', $t.'.'.$request->getContent(), config('services.noburi-send.webhook_secret'));
     abort_unless(hash_equals($expected, (string) ($parts['v1'] ?? '')), 400);
 
     // dispatch(new HandlePulseSendEvent($request->json()->all())); // dedupe on id
